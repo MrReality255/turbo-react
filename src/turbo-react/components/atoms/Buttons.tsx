@@ -14,6 +14,7 @@ export function TButton(p: TButtonProps) {
             ref={ref}
             onClick={p.onClick}
             disabled={p.disabled}
+            data-default={p.default ? 'true' : undefined}
             className={plt.styles({
                 [styles.default]: !!p.default,
                 [styles.disabled]: !!p.disabled,
