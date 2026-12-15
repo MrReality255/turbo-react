@@ -1,6 +1,7 @@
 import { useClosingEffect } from '@mrreality255/turbo-react-forms'
 import { TButton, TGlass, TLoadingBar, TViewport, TWindow } from '../atoms'
 import { TFormButtonAction, TFormButtonProps, TFormWindowProps } from './types'
+import { TFocusTrap } from '../atoms/FocusTrap'
 import { THorizLayout } from '../layout'
 import { TControlContainer } from './ControlContainer'
 import { useFormContext } from './lib'
@@ -44,44 +45,53 @@ export function TFormWindow(p: TFormWindowProps & { isLoading: boolean }) {
                         caption={title}
                         palette={'dialog'}
                     >
-                        <TGlass visible={p.isLoading} backdrop></TGlass>
-                        {ceErr.isVisible ? (
-                            <TWindow
-                                palette="red"
-                                noShadow
-                                border="none"
-                                innerPadding="none"
-                                style={{ ...ceErr.get() }}
-                            >
-                                {frm.formEnv.error}
-                            </TWindow>
-                        ) : null}
-                        <TViewport
-                            rect={{ x: '0em', y: '2em', x2: '0em', y2: '1em' }}
-                        >
-                            <TControlContainer {...containerProps}>
-                                {children}
-                            </TControlContainer>
-                        </TViewport>
-                        <TViewport
-                            rect={{ x: '0em', y2: '1em', x2: '0em' }}
-                            height="2em"
-                        >
-                            {p.isLoading ? (
-                                <TLoadingBar></TLoadingBar>
-                            ) : (
-                                <THorizLayout
-                                    left={
-                                        <>
-                                            {createButtons(p.buttonsLeft ?? [])}
-                                        </>
-                                    }
-                                    alignMode="right"
+                        <TFocusTrap>
+                            <TGlass visible={p.isLoading} backdrop></TGlass>
+                            {ceErr.isVisible ? (
+                                <TWindow
+                                    palette="red"
+                                    noShadow
+                                    border="none"
+                                    innerPadding="none"
+                                    style={{ ...ceErr.get() }}
                                 >
-                                    {createButtons(p.buttonsRight ?? [])}
-                                </THorizLayout>
-                            )}
-                        </TViewport>
+                                    {frm.formEnv.error}
+                                </TWindow>
+                            ) : null}
+                            <TViewport
+                                rect={{
+                                    x: '0em',
+                                    y: '2em',
+                                    x2: '0em',
+                                    y2: '1em',
+                                }}
+                            >
+                                <TControlContainer {...containerProps}>
+                                    {children}
+                                </TControlContainer>
+                            </TViewport>
+                            <TViewport
+                                rect={{ x: '0em', y2: '1em', x2: '0em' }}
+                                height="2em"
+                            >
+                                {p.isLoading ? (
+                                    <TLoadingBar></TLoadingBar>
+                                ) : (
+                                    <THorizLayout
+                                        left={
+                                            <>
+                                                {createButtons(
+                                                    p.buttonsLeft ?? []
+                                                )}
+                                            </>
+                                        }
+                                        alignMode="right"
+                                    >
+                                        {createButtons(p.buttonsRight ?? [])}
+                                    </THorizLayout>
+                                )}
+                            </TViewport>
+                        </TFocusTrap>
                     </TWindow>
                 </TViewport>
             </TGlass>
