@@ -40,12 +40,9 @@ button.default.btn {
     color: #0ff;
 }
 
-button.btn:focus-visible,
-button.default.btn:focus-visible {
-    background-color: var(--plt-std-btn-fg, #333);
-    color: var(--plt-std-btn-bg, #090);
-    outline: 2px solid var(--plt-std-btn-fg, #333);
-    outline-offset: 2px;
+button.btn:focus {
+    color: #fff;
+    outline: red;
 }
 
 button.btn:hover:not(:disabled) {
@@ -98,10 +95,6 @@ button.plain:hover {
     box-shadow: var(--plt-plain-shadow-hover, 0 0 6px #ddd);
 }
 
-button.plain:focus-visible {
-    outline: 2px solid var(--plt-plain-fg, #000);
-    outline-offset: 1px;
-}
 button.plain:active {
     transform: translate(1px, 1px) scale(0.98);
 }
