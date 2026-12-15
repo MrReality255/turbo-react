@@ -11,6 +11,8 @@ export function TButton(p: TButtonProps) {
 
     return (
         <button
+            type="button"
+            data-default={p.default ? 'true' : undefined}
             ref={ref}
             onClick={p.onClick}
             disabled={p.disabled}
