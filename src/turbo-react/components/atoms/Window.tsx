@@ -103,6 +103,9 @@ function WindowClose(p: TWindowProps) {
         <div className={plt.styles(styles.close, styles.frameBck)}>
             [
             <button
+                type="button"
+                tabIndex={-1}
+                aria-label="Close"
                 onClick={() => p.onClose?.()}
                 className={plt.styles(styles.btn)}
             >
