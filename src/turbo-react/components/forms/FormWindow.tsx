@@ -43,7 +43,7 @@ export function TFormWindow(p: TFormWindowProps & { isLoading: boolean }) {
                         fill
                         style={ceFrm.get()}
                         caption={title}
-                        palette={'dialog'}
+                        palette={p.palete ?? 'dialog'}
                     >
                         <TFocusTrap>
                             <TGlass visible={p.isLoading} backdrop></TGlass>

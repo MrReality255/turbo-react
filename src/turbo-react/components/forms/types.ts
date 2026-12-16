@@ -10,6 +10,7 @@ import {
     TProgressBarProps,
     TTextBoxProps,
 } from '../atoms'
+import { TPalette } from '../types'
 
 type TRemoveInputProps<R> = Omit<
     R,
@@ -44,6 +45,7 @@ export type TControlContainerProps = {
 }
 
 export type TFormWindowProps = TControlContainerProps & {
+    palete?: TPalette
     width?: string
     height?: string
     title?: string
