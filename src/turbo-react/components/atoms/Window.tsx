@@ -5,7 +5,7 @@ import { TWindowProps } from '.'
 import styles from './Window.module.css'
 import { TPaletteProvider } from '../providers/palette'
 import usePalette from '../../hooks/usePalette'
-import { StrUtils } from '@mrreality255/turbo-react-forms'
+import { StrUtils, useLayerOrNull } from '@mrreality255/turbo-react-forms'
 
 export function TWindow(p: TWindowProps) {
     const plt = usePalette(styles, p)
@@ -120,8 +120,13 @@ function WindowClose(p: TWindowProps) {
 
 function WindowContent(p: TWindowProps) {
     const plt = usePalette(styles, p)
+    // Inside a layer, only the topmost layer's windows react to the keyboard
+    // (Escape would otherwise close every stacked window at once).
+    const layer = useLayerOrNull()
+    const isActive = layer?.isTop ?? true
 
     function hotkeyHandler(event: KeyboardEvent) {
+        if (!isActive) return
         if (event.key == 'Escape') {
             p?.onClose?.()
         }
