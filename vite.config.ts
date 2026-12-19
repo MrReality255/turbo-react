@@ -19,11 +19,20 @@ export default defineConfig({
     },
     cssCodeSplit: true,
     rollupOptions: {
-      external: ['react', 'react-dom'],
+      // Never bundle the forms lib: the app must share its layer / form
+      // contexts with turbo-react (one layer stack, one useLayers).
+      external: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        '@mrreality255/turbo-react-forms',
+      ],
       output: {
         globals: {
           react: 'React',
           'react-dom': 'ReactDOM',
+          'react/jsx-runtime': 'ReactJSXRuntime',
+          '@mrreality255/turbo-react-forms': 'TurboReactForms',
         },
       },
     },

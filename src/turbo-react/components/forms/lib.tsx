@@ -156,6 +156,8 @@ const lib = createFormHook({
             </TFormWindow>
         )
     },
+    // The form window above already provides the dialog chrome.
+    onRenderMainContainer: (content: React.ReactNode) => content,
     onRenderSubform: (content, _data, props: TSubformProps) => {
         const c = ViewUtils.wrap(
             <TControlContainer {...(props.container ?? {})}>

@@ -24,18 +24,23 @@ export function TFormWindow(p: TFormWindowProps & { isLoading: boolean }) {
     frm.hideMethodRef.current = (orig: () => void) => {
         ceFrm.hide(orig)
     }
-    const { title, children, ...containerProps } = p
+    const { title, children, fullscreen, ...containerProps } = p
+    const margin =
+        typeof fullscreen === 'object' ? (fullscreen.margin ?? '0') : '0'
+    const viewportProps = fullscreen
+        ? { rect: { x: margin, y: margin, x2: margin, y2: margin } }
+        : {
+              centerH: true,
+              centerV: true,
+              width: p.width ?? '640px',
+              height: p.height ?? '480px',
+          }
 
     return (
         <>
             <TGlass visible backdrop></TGlass>
             <TGlass visible>
-                <TViewport
-                    centerH
-                    centerV
-                    width={p.width ?? '640px'}
-                    height={p.height ?? '480px'}
-                >
+                <TViewport {...viewportProps}>
                     <TWindow
                         onClose={() => {
                             frm.close()

@@ -48,6 +48,11 @@ export type TFormWindowProps = TControlContainerProps & {
     palete?: TPalette
     width?: string
     height?: string
+    /**
+     * Fill the whole layer (ignores width / height). margin keeps a gap to
+     * the screen edges (CSS length, default '0').
+     */
+    fullscreen?: boolean | { margin?: string }
     title?: string
     children?: React.ReactNode
     buttonsLeft?: TFormButtonProps[]

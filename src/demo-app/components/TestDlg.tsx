@@ -4,6 +4,7 @@ import { TFormButtonAction, useForm } from '../../turbo-react'
 export function useTestDlg() {
     const frm = useForm<{ id: number }, { value: string }>({
         form: (state) => ({
+            palete: 'dark',
             title: 'My title',
             columns: '1fr 1fr',
             gap: '1em',
