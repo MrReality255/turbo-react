@@ -1,4 +1,4 @@
-import { CSSProperties, RefObject } from 'react'
+import { CSSProperties, ReactNode, RefObject } from 'react'
 import {
     TControlProps,
     TPalette,
@@ -153,6 +153,33 @@ export type TTableProps<T extends object> = TPaletteProps & {
     onRowClick?: (value: T, idx: number) => void
 }
 
+export type TVirtualizedTableProps<T extends object> = TPaletteProps & {
+    /** Number of rows; rows are fetched on demand through `getRow`. */
+    count: number
+    getRow: (index: number) => T
+    columns: TTableColumnProps<T>[]
+    selectedIndex: number
+    onSelect?: (index: number) => void
+    /** Enter or double click. */
+    onOpen?: (index: number) => void
+    /** Extra keys; return true when the event was handled. */
+    onKey?: (e: {
+        key: string
+        shiftKey: boolean
+        ctrlKey: boolean
+        altKey: boolean
+    }) => boolean
+    onHeaderClick?: (col: TTableColumnProps<T>, idx: number) => void
+    rowKey?: (row: T, idx: number) => string | number
+    emptyText?: ReactNode
+    striped?: boolean
+    hideHeader?: boolean
+    /** Changing this value moves DOM focus into the table. */
+    focusToken?: number
+    className?: string
+    /** Give the table a height (it fills its container otherwise). */
+    style?: CSSProperties
+}
 export type TTableValueProvider<T extends object> =
     | (keyof T & string)
     | React.ReactNode

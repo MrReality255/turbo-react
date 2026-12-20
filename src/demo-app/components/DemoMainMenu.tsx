@@ -14,7 +14,12 @@ const menuItems = [
     { id: 'inputs', label: 'Other inputs' },
     { id: 'no-option', label: '3D Graphics', disabled: true },
     { id: 'menus', label: 'Menus' },
-    { id: 'tables', label: 'Tables', withSeparator: true },
+    { id: 'tables', label: 'Tables' },
+    {
+        id: 'virtualtable',
+        label: 'Virtualized table',
+        withSeparator: true,
+    },
     { id: 'misc', label: 'Misc' },
 ]
 

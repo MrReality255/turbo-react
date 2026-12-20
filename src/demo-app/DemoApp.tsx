@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom'
 import { DemoPageButtons } from './DemoPageButtons'
 import { DemoPageMenus } from './DemoPageMenus'
 import { DemoPageTables } from './DemoPageTables'
+import { DemoPageVirtualTable } from './DemoPageVirtualTable'
 import { DemoPageTextBoxes } from './DemoAppTextBoxes'
 import { DemoPageWindows } from './DemoPageWnd'
 import { DemoPageOtherControls } from './DemoAppInputs'
@@ -32,6 +33,10 @@ function AppRouter() {
                 ></Route>
                 <Route path="/menus" element={<DemoPageMenus />}></Route>
                 <Route path="/tables" element={<DemoPageTables />}></Route>
+                <Route
+                    path="/virtualtable"
+                    element={<DemoPageVirtualTable />}
+                ></Route>
                 <Route
                     path="/inputs"
                     element={<DemoPageOtherControls />}
